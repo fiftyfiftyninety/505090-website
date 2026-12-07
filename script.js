@@ -35,20 +35,9 @@ async function handleSubmit(e){
   submitButton.textContent = 'Sending…';
 
   try {
-    const formData = new FormData(form);
-    const payload = {
-      name: formData.get('name') || '',
-      email: formData.get('email') || '',
-      interest: formData.get('interest') || '',
-      message: formData.get('message') || ''
-    };
-
-    const response = await fetch('https://505090-contact.wv6hjbw7b4.workers.dev/', {
+        const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
+      body: new FormData(form)
     });
 
     const result = await response.json();
