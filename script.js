@@ -34,6 +34,7 @@ async function handleSubmit(e){
   submitButton.disabled = true;
   submitButton.textContent = 'Sending…';
 
+
   try {
         const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
@@ -58,3 +59,5 @@ async function handleSubmit(e){
 
   return false;
 }
+
+document.querySelectorAll('nav a').forEach(a=>{if(a.textContent.trim()==='LICENSING'&&![...a.parentNode.children].some(x=>x.textContent.trim()==='APPAREL')){const n=document.createElement('a');n.href='https://fiftyfiftyninety-apparel.printful.me/';n.textContent='APPAREL';a.after(n)}});
